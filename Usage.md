@@ -1,4 +1,3 @@
-# USAGE.
 Import the classes that you need!
 
 ```python
