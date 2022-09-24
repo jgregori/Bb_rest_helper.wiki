@@ -293,7 +293,9 @@ The first step to use the methods is to create an isntance of the Bb_utils class
 
 ```python
 #Example call.
-courses = reqs.Bb_GET(url_courses,learn_token,params)
+base_url = 'your server url'
+courses_endpoint = '/learn/api/public/v3/courses'
+courses = reqs.Bb_GET(base_url,courses_endpoint,learn_token,params)
 utils.pretty_printer(courses)
 ```
 
