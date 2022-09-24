@@ -1,5 +1,3 @@
-# ENVIRONMENT SETUP.
-
 Once you have the right credentials in place and your application is registered (if needed). You need to set up your environment:
 
 **OPTIONAL: Create a python3 virtual environment.** A virtual environment will provide you with a separate and clean instalation of Python just for the project you are working on, this is really helpful to avoid issues with libraries and dependencies across projects. You can create a virtual environment by installing the virtualenv python library:
