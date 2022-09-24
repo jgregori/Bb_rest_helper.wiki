@@ -1,4 +1,3 @@
-
 # Bb_rest_helper
 
 This library is intended to explore Blackboard REST APIs and to help create POCs for integrations. **This tool is not intended to be used in production and no warranties of any kind are provided.**
