@@ -1,8 +1,8 @@
 # Bb_rest_helper
 
-This library is intended to explore Blackboard REST APIs and to help create POCs for integrations. **Please note this tool is not supported by Blackboard and no warranties of any kind are provided.**
+This library is intended to explore Blackboard´s REST APIs and to help create POCs for integrations. **Please note this tool is not oficially supported by Anthology and no warranties of any kind are provided.**
 
-### DESCRIPTION
+## DESCRIPTION
 
 The Bb Rest Helper includes 5 classes to simpilfy common API operations with Blackboard APIs;
 
@@ -12,11 +12,27 @@ The Bb Rest Helper includes 5 classes to simpilfy common API operations with Bla
 
 3. **Bb_Requests.** This class is used to simplify calls to the Blackboard Rest APIs. Provides methods for GET, POST, PUT, PATCH and DELETE requests. It also provides some other convenience methods to upload and download files from Blackboard Learn.
 
-4. **Bb_Utils.** A set of convenience functions (Logging, printing, id and date conversion...) this will be extended over time.
+4. **Bb_Utils.** A set of convenience functions (Logging, printing...), this will be extended over time.
 
 5. **Ally_Helper** This class is used to simplify interaction with Ally as a service, includes methods to authenticate, upload a file, check processing status and retrieve the feedback. As it is an initial release for this API with limited features, it is implemented as a separate class to provide easier access to these methods rather than having to code them manually or with the Bb_rest_helper library.
 
-### Changes to V2 (current version)
+## Changes in latest release (V3)
+
+>⚠️ **DEPRECATION NOTE FOR COLLABORATE RELATED FEATURES IN BB REST HELPER LIBRARY** 
+
+>Blackboard Collaborate has been aquired by Class technologies in June 2022. The product is now "Class collaborate" and no longer part of the Anthology portfolio. All methods and documentation references to Collaborate have now been removed for V3. If you still need those, consider using a previous version of the library (2.0.5) but please consider that functionality as deprecated.
+
+**Main features in this release**
+
+1. Documentation has been updated and moved to the wiki in github.An effort has been made to provide better and more clear documentation, also making sure that only one version has to be maintained.
+2. Improvements to the **Auth_Helper** to automatically request a new token upon expiration
+3. Implements **log rotation** to avoid log files affecting script performance in long runs
+4. Implements **connection check**. This comes in handy to pause scripts when connectivty is lost
+5. Added methods to **write and read csv files** in **Bb_utils**
+6. Updated the **starter template** and provided an **starter notebook** for jupyter.
+7. Provides a github repository template to make starting a new project easy and convenient.
+
+### Changes to V2
 
 The library continues to evolve with refinements and new use cases. As a personal project, the Bb Rest Helper did not came with much documentation about changes and versions, however, it is also true that changes util this version have been mostly compatible with previous versions (incremental enhancements and fixes) and the history can be checked in the [Github repository](https://github.com/JgregoriBb/Bb_rest_helper)
 
@@ -55,7 +71,6 @@ collab_url = quick_auth_collab['url']
 
 4. **Added rate limit information to logs on Bb_requests for Learn requests** When performing a request to the learn API using Bb_requests, rate limit information covering API Limit, Remaining API calls and time to reset the API limit is included in the logs. This could not be implemented for Collaborate as it does not provide the same level of information in the response headers
 
-
 ### SETUP. 
 
 The library was first coded in Python 3.7. with dependencies to the request and PyJWT libraries. It has worked seamlessly with 3.8 and 3.9 and the plan is to continue supporting it and incorporating new features, fixes and enhancements.
@@ -70,12 +85,6 @@ The first step is to get the right credentials for the API that you will be usin
 
 3. **Fill the configuration template (config.json).** You may want to rename to "learn_config.json" to keep track of the changes.
 
-#### For Blackboard Collaborate
-
-1. **Use REST API credentials or LTI integration credentials.** REST credentials are standalone (not connected to your institution´s login group) and can be obtained by writing to developers@blackboard.com. LTI credentials are the same that you would use to configure Collaborate in your LMS, and can be obtained from Blackboard support. Any changes in your production system as a result of API testing are at your sole responsability.
-
-2. **Fill the configuration template (config.json).** you may want to rename to "collab_config.json" to keep track of the changes.
-
 #### For ALLY as a service
 
 1. **You need a client id, key and secret.** At this time, the best way to obtain this information is to engage your Account Executive to discuss pricing and request credentials. As the API continues to grow, this process may change.
@@ -87,7 +96,7 @@ The first step is to get the right credentials for the API that you will be usin
 
 Once you have the right credentials in place and your application is registered (if needed). You need to set up your environment:
 
-**OPTIONAL: Create a python3 virtual environment.** A virtual environment will provide you with a separate and clean instalation of Python just for the project you are working on, this is really helpful to avoid issues with libraries and dependencies across projects. You can create a virtual environment in Python 3 with venv:
+**Create a python3 virtual environment.** A virtual environment will provide you with a separate and clean instalation of Python just for the project you are working on, this is really helpful to avoid issues with libraries and dependencies across projects. You can create a virtual environment in Python 3 with venv:
 
 
 Create a virtual environment by navigating to the desired folder for your application and using the command:
@@ -102,7 +111,7 @@ You can activate this virtual environment by using the command:
 source env/bin/activate
 ```
 
-You may need to update you pip install as the virtualenv usaully is set to default:
+You may need to update you pip install as the virtualenv usually is set to default:
 
 ```shell
 pip3 install --upgrade pip
@@ -135,7 +144,7 @@ Create an instance of the Get_Config class to get configuration values from a JS
 
 ```python
 #create an instance of the Get_Config class.
-config = Get_Config('./collab_config.json')
+config = Get_Config('./learn_config.json')
 #the json file will have the following structure:
      {
     "url":" Your server URL",
@@ -151,11 +160,6 @@ secret = config.get_secret()
 If using more than one API, you will need to use separate configuration files.
 
 ```python
-#Get Collab credentials
-collab_config = Get_Config('./collab_config.json')
-collab_url = collab_config.get_url()
-collab_key = collab_config.get_key()
-collab_secret = collab_config.get_secret()
 #Get Learn credentials
 learn_config = Get_Config('./learn_config.json')
 learn_url = learn_config.get_url()
@@ -163,8 +167,7 @@ learn_key = learn_config.get_key()
 learn_secret = learn_config.get_secret()
 ```
 
-*Note* that if the path of the configuration file is incorrect, the program will be terminated and an error will be logged. Make sure that your configuration
-files are in the right path.
+*Note* that if the path of the configuration file is incorrect, the program will be terminated and an error will be logged. Make sure that your configuration files are in the right path.
 
 Configure the logging, otherwise the application will run, but will not provide any info. To do so create an instance of the Bb_utils class and set the
 logging by using the `set_logging()` method.
@@ -186,24 +189,18 @@ config.set_logging('logging.WARNING','./different_folder')
 Get the authentication token by creating an instance of the auth method, and then calling the relevant auth function:
 
 ```python
-#Collaborate
-collab_auth = Auth_Helper(collab_url,collab_key,collab_secret)
-collab_token = collab_auth.collab_auth()
 #Learn
 learn_auth = Auth_Helper(learn_url,learn_key,learn_secret)
 learn_token = learn_auth.learn_auth()
-#Alternatively you can just get the Collaborate or Learn token using
+#Alternatively you can just get the Learn token using
 #the quick_auth one liner method included in Bb_Utils. 
 #This method calls Get_Config for you.Note this is NOT valid for ALLY.
 utils = Bb_Utils()
 quick_auth_learn = utils.quick_auth('./learn_config.json','Learn')
-quick_auth_collab = utils.quick_auth('./collab_config.json','Collaborate')
 #With this method you have access to the token and the url for each platform
 #So it will not be neccesary to hardcode the url or call Get_Config separately
 learn_token = quick_auth_learn['token']
-collab_token = quick_auth_collab['token']
 learn_url = quick_auth_learn['url']
-collab_url = quick_auth_collab['url']
 #Ally
 #Note ally is part of a separate class, and different methods apply
 ally_auth = Ally_Helper(
@@ -216,7 +213,7 @@ ally_token = ally_auth.ally_auth()
 ```
 
 ## Example GET call:
-Create variables for the base_url (your server url or collaborate CSA url) API endpoint url, and the request parameters. Note that in V2 you no longer need to pass an F String with the whole request url (base_url + endpoint)
+Create variables for the base_url (your server url) API endpoint url, and the request parameters. Note that from V2 you no longer need to pass an F String with the whole request url (base_url + endpoint)
 
 ```python
 #Learn GET Courses endpoint and params example
@@ -226,15 +223,9 @@ params = {
      'limit':'10',
      'fields':'courseId,name,description,ultraStatus'
 }
-#Collaborate GET Sessions endpoint and params example
-base_url = 'your collaborate CSA url'
-session_endpoint = f'{url}/sessions'
-params = {
-     "limit":"10"
-}
 ```
 
-If you do not wish to use parameters, just dont pass anthing as params. The library has bee updated to have an empty dictionary as a default, so you no longer need to pass {}
+If you do not wish to use parameters, just dont pass anthing as params. The library has been updated to have an empty dictionary as a default, so you no longer need to pass {}
 
 
 The next step is to create an instance of Bb_Requests, then call the Bb_GET method pasing the endpoint, token and parameters as arguments.
@@ -244,8 +235,6 @@ The next step is to create an instance of Bb_Requests, then call the Bb_GET meth
 reqs = Bb_Requests()
 #Learn GET example
 learn_data = reqs.Bb_GET(base_url,courses_endpoint,learn_token,params)
-#Collab GET example
-collab_data = reqs.Bb_GET(base_url,session_endpoint,collab_token,params)
 ```
 
 Create an instance of the Bb_utils class, then Use the pretty_printer method to print the results to the console
@@ -256,12 +245,16 @@ utils = Bb_utils()
 helper.pretty_printer(GET_course)
 ```
 
-## Differences between a **POST, PUT, PATCH** requests.
- The only difference is that these requests need an additional JSON payload, as per the API definition, to be able to create and/or update records, also the
-right method needs to be selected from the Bb_request class (i.e. Bb_POST for a post request).
+## **POST, PUT, PATCH** requests.
+**POST, PUT, PATCH**requests need an additional JSON payload, as per the API definition, to be able to create and/or update records, also theright method needs to be selected from the Bb_request class (i.e. Bb_POST for a post request).
 
 ```python
-#example of a json payload to create courses in Learn
+#example of a POST to create courses in Learn
+base_url = 'your server url'
+courses_endpoint = '/learn/api/public/v3/courses'
+params = {
+     'fields':'courseId,name,description,ultraStatus'
+}
 payload = {
      "externalId": "Javier_API_003",
      "courseId": "Javier_API_003",
@@ -276,16 +269,18 @@ payload = {
           },
      },
 }
+#POST call
+course = reqs.Bb_POST(base_url,courses_endpoint,learn_token,params,payload)
+#prints the response
+utils.pretty_printer(cours)
+
 ```
 
 ## Bb_Utils class
 
-Bb_Utils is a class that contains utiliy methods that make our life easier when performing certain common operations with the Blackboard REST APIs such as
-logging, pretty printing, date formatting or id conversion. This class is somewhat experimental and will be growing over time as the need arises in new
-projects. Here is a brief explanation of the methods in this class:
+Bb_Utils is a class that contains utiliy methods that make our life easier when performing certain common operations with the Blackboard REST APIs such as logging, pretty printing, date formatting or id conversion. This class is somewhat experimental and will be growing over time as the need arises in new projects. Here is a brief explanation of the methods in this class:
 
-
-The first step to use the methods is to create an isntance of the Bb_utils class: `utils = Bb_Utils()`
+The first step to use the methods is to create an instance of the Bb_utils class: `utils = Bb_Utils()`
 
 **set_logging**: This method has been coverd in detail in section 2 of this document.
 
@@ -306,7 +301,7 @@ by default, the method will indent 4 spaces and sort the keys aphabetically, thi
 utils.pretty_printer(courses, sort_keys = False)
 ```
 
-**check_course_id**: Checks if a given Learn course exists in the server by taking the external course id as an argument and returs True or False. Please note that the accuracy of this method depends on the externalId being an specific value. It is discouraged to use short, commong strings such as 001 or aaa as those would likely return many different values.
+**check_course_id**: Checks if a given Learn course exists in the server by taking the external course id as an argument and returs True or False. Please note that the accuracy of this method depends on the externalId being an specific value. It is discouraged to use short, common strings such as "001" or "aaa" as those would likely return many different values.
 
 ```python
 #Returns True or False.
