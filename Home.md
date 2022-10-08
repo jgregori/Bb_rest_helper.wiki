@@ -282,8 +282,22 @@ Bb_Utils is a class that contains utiliy methods that make our life easier when 
 
 The first step to use the methods is to create an instance of the Bb_utils class: `utils = Bb_Utils()`
 
-**set_logging**: This method has been coverd in detail in section 2 of this document.
+**set_logging**: Configure the logging, otherwise the application will run, but will not provide any info. To do so create an instance of the Bb_utils class and set the
+logging by using the `set_logging()` method.
 
+```python
+#Create an instance of the Bb_utils class
+utils = Bb_utils()
+#Set the logging, default does not require arguments
+utils.set_logging()
+```
+
+Default logging level is DEBUG, but this can be changed by passing the desired level value to the set_logging method. it is also possible to change the path
+for the logs folder, but currently only within the the main folder of the application.
+
+```python
+config.set_logging('logging.WARNING','./different_folder')
+```
 **pretty_printer**: Prints the response from any of the requests methods in a prettified format to the console.
 
 ```python
