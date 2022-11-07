@@ -360,40 +360,10 @@ conv_id = utils.learn_convert_external_id(
 ```
 **quick_auth** This method has been covered in the USAGE section of this document.
 
-## Ally Helper usage
-
-Get the athentication token as described in the configuration section:
+**check_connection** This method checks connectivity by using the request module to connect to a host of choice (default google.com). It is also possible to adjust the timeout value (defaut is 5 sec). It is useful for longer script runs, and can be used to pause script until connection resumes or to gracefully shutdown the script if it does not return in some time.
 
 ```python
-#Ally
-#Note ally is part of a separate class, and different methods apply
-ally_auth = Ally_Helper(
-     ally_url,
-     client_id,
-     ally_key,
-     ally_secret
-)
-ally_token = ally_auth.ally_auth()
-```
-
-Upload a file to be checked for accesibility, providing the token and the file path. Make sure to provide a supported file
-
-```python
-upload = ally_upload_file(ally_token,'./file.docx')
-```
-Use the ally_get_hash() method to easily get the the file hash from the upload request response.
-
-```python
-file_hash = ally_get_hash(upload)
-```
-
-Check status of the file processing by pasing the token and file hash as arguments to the check status method.
-
-```python
-check = ally_check_status(ally_token,file_hash)
-```
-Get the accesibility feedback for the file from the get feedback method by passing the token and content hash.
-
-```python
-feedback = ally_get_feedback(ally_token, file_hash)
+#checks conectivity and returns True if connected and False if not
+utils = Bb_Utils()
+utils.connection_check()
 ```
