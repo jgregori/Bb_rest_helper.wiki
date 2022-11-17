@@ -367,3 +367,29 @@ conv_id = utils.learn_convert_external_id(
 utils = Bb_Utils()
 utils.connection_check()
 ```
+**read_csv** This is a convenience method to read data from a csv file, uses the Python csv module and returns a list where each row is a dict with the column header as key and the content of the field is the value. It takes the path to the csv file to read and optionally a delimiter (default ','). This version returns all the contents for from the csv.
+
+```python
+utils = Bb_Utils()
+path = './test_read.csv'
+reader = utils.read_csv(path)
+
+for r in reader:
+    print(r)
+
+#{'header1': 'row1', 'header2': 'row1', 'header3': 'row1', 'header4': 'row1', 'header5': 'row1'}
+# As a hint with multiple rows you need to access data as reader[0]['header1']
+```
+**write_csv** This is a convenience method to write rows to a csv file. If the csv file does not exist it will create it in the desired path, and if it does it will append rows to the existing file. As arguments it takes the path for the file, headers (fieldnames), the data to write and optionally a delimiter (default ',')
+
+```python
+path = './test_write.csv'
+headers = ['header1','header2','header3']
+row_1 = {'header1':'data1','header2':'data2','header3':'data3'}
+row_2 = {'header1':'data1-2','header2':'data2-2','header3':'data3-2'}
+utils = Bb_Utils()
+utils.write_csv(self.path, self.headers, self.row_1)
+utils.write_csv(self.path, self.headers, self.row_2)
+
+#note headers are currently needed each time the method is called
+```
