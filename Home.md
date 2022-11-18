@@ -4,7 +4,7 @@ This library is intended to explore Blackboard´s REST APIs and to help create P
 
 ## DESCRIPTION
 
-The Bb Rest Helper includes 5 classes to simpilfy common API operations with Blackboard APIs;
+The Bb Rest Helper includes 4 classes to simpilfy common API operations with Blackboard APIs;
 
 1. **Get_Config.** This class is used to get configuration variables (url,key,secret)from an external configuration file in Json format. If you are authenticating for more than one API (i.e. Learn and Collaborate) you will need separate configuration files (i.e. learn_config.json and collab_config.json).
 
@@ -14,17 +14,14 @@ The Bb Rest Helper includes 5 classes to simpilfy common API operations with Bla
 
 4. **Bb_Utils.** A set of convenience functions (Logging, printing...), this will be extended over time.
 
-5. **Ally_Helper** This class is used to simplify interaction with Ally as a service, includes methods to authenticate, upload a file, check processing status and retrieve the feedback. As it is an initial release for this API with limited features, it is implemented as a separate class to provide easier access to these methods rather than having to code them manually or with the Bb_rest_helper library.
+## Changes in NEXT release (V3) --> Expected end of November 22
 
-## Changes in NEXT release (V3) --> Expected end of October 22
-
->⚠️ **DEPRECATION NOTE FOR COLLABORATE RELATED FEATURES IN BB REST HELPER LIBRARY** 
-
+>⚠️ **DEPRECATION NOTE FOR COLLABORATE RELATED FEATURES IN BB REST HELPER LIBRARY**
 >Blackboard Collaborate has been aquired by Class technologies in June 2022. The product is now "Class collaborate" and no longer part of the Anthology portfolio. All methods and documentation references to Collaborate have now been removed for V3. If you still need those, consider using a previous version of the library (2.0.5) but please consider that functionality as deprecated.
 
-**Main features in this release**
+## Main features in this release
 
-1. Documentation has been updated and moved to the wiki in github.An effort has been made to provide better and more clear documentation, also making sure that only one version has to be maintained.
+1. Documentation has been updated and moved to the wiki in github. An effort has been made to provide better and more clear documentation, also making sure that only one version has to be maintained.
 2. Improvements to the **Auth_Helper** to automatically request a new token upon expiration
 3. Implements **log rotation** to avoid log files affecting script performance in long runs
 4. Implements **connection check**. This comes in handy to pause scripts when connectivty is lost
@@ -55,6 +52,7 @@ base_url = 'your server url'
 endpoint = 'API endpoint'
 request = req.Bb_GET(base_url,endpoint,token, params)
 ```
+
 3. **Quick authentication method for Learn and Collaborate** has been included in the Bb_Utils class, it uses the Get_Config and Auth_Helper classes under the hood to provide a convenient one liner that returns the token and the base_url.
 
 ```python
@@ -71,7 +69,7 @@ collab_url = quick_auth_collab['url']
 
 4. **Added rate limit information to logs on Bb_requests for Learn requests** When performing a request to the learn API using Bb_requests, rate limit information covering API Limit, Remaining API calls and time to reset the API limit is included in the logs. This could not be implemented for Collaborate as it does not provide the same level of information in the response headers
 
-### SETUP. 
+### SETUP
 
 The library was first coded in Python 3.7. with dependencies to the request and PyJWT libraries. It has worked seamlessly with 3.8 and 3.9 and the plan is to continue supporting it and incorporating new features, fixes and enhancements.
 
@@ -91,13 +89,11 @@ The first step is to get the right credentials for the API that you will be usin
 
 2. **Fill the configuration template (config.json).** you may want to rename to "Ally_config.json" to keep track of the changes.
 
-
-# ENVIRONMENT SETUP.
+# ENVIRONMENT SETUP
 
 Once you have the right credentials in place and your application is registered (if needed). You need to set up your environment:
 
 **Create a python3 virtual environment.** A virtual environment will provide you with a separate and clean instalation of Python just for the project you are working on, this is really helpful to avoid issues with libraries and dependencies across projects. You can create a virtual environment in Python 3 with venv:
-
 
 Create a virtual environment by navigating to the desired folder for your application and using the command:
 
@@ -129,7 +125,8 @@ Once you are done working on your project, you can just deactivate the virtual e
 deactivate
 ```
 
-# USAGE.
+# USAGE
+
 Import the classes that you need!
 
 ```python
@@ -212,7 +209,8 @@ ally_auth = Ally_Helper(
 ally_token = ally_auth.ally_auth()
 ```
 
-## Example GET call:
+## Example GET call
+
 Create variables for the base_url (your server url) API endpoint url, and the request parameters. Note that from V2 you no longer need to pass an F String with the whole request url (base_url + endpoint)
 
 ```python
@@ -227,7 +225,6 @@ params = {
 
 If you do not wish to use parameters, just dont pass anthing as params. The library has been updated to have an empty dictionary as a default, so you no longer need to pass {}
 
-
 The next step is to create an instance of Bb_Requests, then call the Bb_GET method pasing the endpoint, token and parameters as arguments.
 
 ```python
@@ -238,6 +235,7 @@ learn_data = reqs.Bb_GET(base_url,courses_endpoint,learn_token,params)
 ```
 
 Create an instance of the Bb_utils class, then Use the pretty_printer method to print the results to the console
+
 ```python
 #Create an instance of the Bb_utils class
 utils = Bb_utils()
@@ -245,7 +243,8 @@ utils = Bb_utils()
 helper.pretty_printer(GET_course)
 ```
 
-## **POST, PUT, PATCH** requests.
+## **POST, PUT, PATCH** requests
+
 **POST, PUT, PATCH**requests need an additional JSON payload, as per the API definition, to be able to create and/or update records, also theright method needs to be selected from the Bb_request class (i.e. Bb_POST for a post request).
 
 ```python
@@ -298,6 +297,7 @@ for the logs folder, but currently only within the the main folder of the applic
 ```python
 config.set_logging('logging.WARNING','./different_folder')
 ```
+
 **pretty_printer**: Prints the response from any of the requests methods in a prettified format to the console.
 
 ```python
@@ -310,7 +310,6 @@ utils.pretty_printer(courses)
 
 by default, the method will indent 4 spaces and sort the keys aphabetically, this can be modified by passing `sort_keys = False` as a second argument
 
-
 ```python
 utils.pretty_printer(courses, sort_keys = False)
 ```
@@ -321,6 +320,7 @@ utils.pretty_printer(courses, sort_keys = False)
 #Returns True or False.
 check_course = utils.(external_course_id)
 ```
+
 **time_format**: This method is provided to facilitate date formatting when importing dates from  other applications, i.e, dates in excel format, it can take a date string with the following formats
 
 ```
@@ -336,6 +336,7 @@ can be provided. The outcome of the method is:
 #YYYY-MM-DDTHH:MM:SS:000Z
 formatted_date = utils.time_format(DD/MM/YYYY)
 ```
+
 **learn_convert_external_id**: This method is used to get the external id of a learn course as an argument and return another field in the get response (usually the course id). We found it is a common operation, particularly when getting a list of courses in a CSV.
 
 ```python
@@ -358,7 +359,20 @@ conv_id = utils.learn_convert_external_id(
      'DataSourceId'
 )
 ```
-**quick_auth** This method has been covered in the USAGE section of this document.
+
+**quick_auth** This method uses the Get_Config and Auth_Helper classes under the hood to provide a convenient one liner that returns the token and the base_url.
+
+```python
+utils = Bb_Utils()
+quick_auth_learn = utils.quick_auth('./learn_config.json','Learn')
+quick_auth_collab = utils.quick_auth('./collab_config.json','Collaborate')
+#With this method you have access to the token and the url for each platform
+#So it will not be neccesary to hardcode the url or call Get_Config separately
+learn_token = quick_auth_learn['token']
+collab_token = quick_auth_collab['token']
+learn_url = quick_auth_learn['url']
+collab_url = quick_auth_collab['url']
+```
 
 **check_connection** This method checks connectivity by using the request module to connect to a host of choice (default google.com). It is also possible to adjust the timeout value (defaut is 5 sec). It is useful for longer script runs, and can be used to pause script until connection resumes or to gracefully shutdown the script if it does not return in some time.
 
@@ -367,6 +381,7 @@ conv_id = utils.learn_convert_external_id(
 utils = Bb_Utils()
 utils.connection_check()
 ```
+
 **read_csv** This is a convenience method to read data from a csv file, uses the Python csv module and returns a list where each row is a dict with the column header as key and the content of the field is the value. It takes the path to the csv file to read and optionally a delimiter (default ','). This version returns all the contents for from the csv.
 
 ```python
@@ -380,6 +395,7 @@ for r in reader:
 #{'header1': 'row1', 'header2': 'row1', 'header3': 'row1', 'header4': 'row1', 'header5': 'row1'}
 # As a hint with multiple rows you need to access data as reader[0]['header1']
 ```
+
 **write_csv** This is a convenience method to write rows to a csv file. If the csv file does not exist it will create it in the desired path, and if it does it will append rows to the existing file. As arguments it takes the path for the file, headers (fieldnames), the data to write and optionally a delimiter (default ',')
 
 ```python
