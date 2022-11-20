@@ -58,4 +58,3 @@ For more advanced users, the repository template [here](https://github.com/Jgreg
 6. **requirements.txt** to install dependencies
 7. **research.ipnyb** Jupyter notebook with starter code for testing and research
 8. **script_helper** to add all helper clases for the project that can be imported and called from **app.py**. by default contains a **Helper** class that already initialises the Bb_rest_helper
-
