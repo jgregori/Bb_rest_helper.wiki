@@ -1,10 +1,10 @@
-# Changes in NEXT release (V3) --> Expected end of November 22
+# Changes in V3
 
 >⚠️ **DEPRECATION NOTE FOR COLLABORATE RELATED FEATURES IN BB REST HELPER LIBRARY**
->Blackboard Collaborate has been aquired by Class technologies in June 2022. The product is now "Class collaborate" and no longer part of the Anthology portfolio. All methods and documentation references to Collaborate have now been removed for V3. If you still need those, consider using a previous version of the library (2.0.5) but please consider that functionality as deprecated.
+>Blackboard Collaborate has been aquired by Class technologies in June 2022. The product is now "Class collaborate" and no longer part of the Anthology portfolio. All methods and documentation references to Collaborate have now been removed for V3. If you still need those, consider using a previous version of the library (2.0.5) but please note that functionality as deprecated.
 
 >⚠️ **REMOVAL OF THE ALLY HELPER CLASS**
->A decision was made to remove the Ally helper class in order to keep the library generalistic and more manageable. This will likely published as a separate repository.
+>A decision was made to remove the Ally helper class in order to keep the library generalistic and more manageable. This will likely published as a separate repository in the future.
 
 ## Main features in this release
 
@@ -17,7 +17,6 @@
 7. Updated the **starter template** and provided an **starter notebook** for jupyter.
 8. As part of this release a **github repository template** is provided to make starting a new project easy and convenient.
 9. Provides fixes and updates for different methods in the library, these are
-    
     * Fix a bug in Bb_PUT
     * Update **check_course_id** to use library methods instead of using requests directly
     * Update **learn_convert_external_id** to use library methods instead of using requests directly

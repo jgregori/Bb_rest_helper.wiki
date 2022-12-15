@@ -1,1 +1,1 @@
-Bb-REST-HELPER V.3 documentation (still not released)
+Bb-REST-HELPER V.3 documentation

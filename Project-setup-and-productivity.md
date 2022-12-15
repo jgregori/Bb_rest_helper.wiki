@@ -3,7 +3,7 @@
 A starter template is provided to make starting projects with the Bb_rest_helper library as easy and painless as possible. The template is  [here](https://github.com/JgregoriBb/Bb_rest_helper/tree/master/templates%20and%20examples) and provides the basic functionality to:
 
 1. Import the required classes.
-2. set logging.
+2. Set logging.
 3. Get configuration info from configuration file. (refer to documentation on config files)
 4. Authenticate and return the token and URL (for convenience)
 
@@ -43,12 +43,12 @@ To use the notebook, in addition to the configuration explained in the documenta
 
 ```Python
 #make sure that your virtual environment is active
-Pip3 install Jupiter
+Pip3 install Jupyter
 ```
 
 ## Repository template
 
-For more advanced users, the repository template [here](https://github.com/JgregoriBb/Bb_rest_helper_template) allow to quickly create a Github repository with a project blueprint (including base documentation). This template repository includes.
+For more advanced users, the repository template [here](https://github.com/JgregoriBb/Bb_rest_helper_template) allows to quickly create a Github repository with a project blueprint (including base documentation). This template repository includes.
 
 1. **Credentials folder** with credentials template, you only need to fill in the information from your server, key and secret
 2. **LICENSE.md**, feel free to change to the license you want to use.

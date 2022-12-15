@@ -196,7 +196,7 @@ Checks if a given Learn course exists in the server by taking the external cours
 check_course = utils.(external_course_id)
 ```
 
-### time_format 
+### time_format
 
 This method is provided to facilitate date formatting when importing dates from  other applications, i.e, dates in excel format, it can take a date string with the following formats
 

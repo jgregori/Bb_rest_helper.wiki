@@ -12,7 +12,7 @@ The first step is to get the right credentials for the API that you will be usin
 
 3. **Fill the configuration template (config.json).** You may want to rename to "learn_config.json" to keep track of the changes.
 
-## Virtual environment setup.
+## Virtual environment setup
 
 Once you have the right credentials in place and your application is registered you need to set up your environment:
 
