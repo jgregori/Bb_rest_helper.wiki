@@ -19,9 +19,7 @@ utils = Bb_Utils()
 utils.set_logging()
 
 #Authenticate and get the token (Learn).
-#V3 updates this method so passing the platform as an argument is no longer needed.
-#Leaving as V2 until V3 is relased
-quick_auth_learn = utils.quick_auth('./credentials/config.json','Learn')
+quick_auth_learn = utils.quick_auth('./credentials/config.json')
 
 #Retrieve token and server url
 learn_token = quick_auth_learn['token']
